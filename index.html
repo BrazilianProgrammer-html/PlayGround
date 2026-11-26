@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b1b">
+<link rel="icon" href="data:,">
+<title>PHANTOM PANIC — Maze Run</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#080b1b;--panel:#11162a;--line:#232b49;--muted:#929bb9;--white:#f5f6ff;--cyan:#6cf4e4;--pink:#ff5ca8;--gold:#ffdf72}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#171d3d 0%,var(--bg) 58%);font-family:'Space Grotesk',sans-serif;color:var(--white);display:flex;justify-content:center;align-items:center;padding:24px}
+.app{width:min(1120px,100%)}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}.brand{display:flex;gap:12px;align-items:center}.brand-icon{width:42px;height:42px;border:1px solid #354060;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#1c2342,#10152b);color:var(--cyan);font-size:21px;box-shadow:0 0 24px #6cf4e41b}.eyebrow{font:500 10px 'DM Mono',monospace;letter-spacing:2px;color:var(--cyan);margin-bottom:3px}.title{font-size:20px;font-weight:700;letter-spacing:.7px}.title span{color:var(--pink)}.top-note{font:11px 'DM Mono',monospace;color:#8f98b7;letter-spacing:1px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:stretch}.game-frame{border:1px solid #273052;border-radius:18px;padding:12px;background:linear-gradient(145deg,#12182e,#0b1021);box-shadow:0 22px 80px #0008,0 0 48px #13254d30;position:relative;overflow:hidden}.canvas-wrap{position:relative;border-radius:10px;overflow:hidden;background:#070a18;line-height:0}canvas{width:100%;height:auto;display:block;touch-action:none}.side{display:flex;flex-direction:column;gap:12px}.card{background:linear-gradient(145deg,#151b32,#101528);border:1px solid #252d4b;border-radius:15px;padding:17px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat-label{font:10px 'DM Mono',monospace;color:#8993b2;letter-spacing:1.3px}.stat-value{font-size:25px;font-weight:700;margin-top:5px}.stat-value.cyan{color:var(--cyan)}.stat-value.pink{color:var(--pink)}.lives{display:flex;gap:5px;margin-top:7px}.life{color:var(--pink);font-size:17px;filter:drop-shadow(0 0 5px #ff5ca866)}.section-title{font:500 10px 'DM Mono',monospace;letter-spacing:1.5px;color:#8b96b5;margin-bottom:12px}.howto{font-size:12px;color:#c5cbe0;line-height:1.6}.key{display:inline-grid;place-items:center;min-width:24px;height:23px;padding:0 5px;border:1px solid #354062;border-bottom-width:2px;border-radius:5px;background:#1a2038;color:#e8ebfa;font:11px 'DM Mono',monospace;margin:1px}.keys{display:flex;gap:4px;align-items:center;margin:10px 0}.objective{border-left:2px solid var(--cyan);padding-left:10px;font-size:12px;color:#aab3cf;line-height:1.5}.objective b{color:#f4f4ff}.power-note{margin-top:11px;display:flex;align-items:center;gap:8px;font-size:11px;color:#abb4d0}.orb{width:10px;height:10px;border-radius:50%;background:#c9fff4;box-shadow:0 0 10px #6cf4e4}.actions{display:flex;gap:8px}.btn{border:1px solid #323c60;background:#1a213b;color:#eff2ff;border-radius:9px;padding:10px 12px;font:600 11px 'Space Grotesk',sans-serif;cursor:pointer;transition:.16s}.btn:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px)}.btn.primary{flex:1;background:linear-gradient(120deg,#5de9dc,#68d6e9);color:#07141b;border:0}.dpad{display:none;grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,38px);gap:4px;justify-content:center;margin-top:11px}.dpad button{border:1px solid #354061;background:#19203b;color:#eaf1ff;border-radius:8px;font-size:17px;touch-action:none}.dpad [data-dir=up]{grid-column:2}.dpad [data-dir=left]{grid-column:1;grid-row:2}.dpad [data-dir=down]{grid-column:2;grid-row:2}.dpad [data-dir=right]{grid-column:3;grid-row:2}.footer{display:flex;justify-content:space-between;padding:11px 5px 0;color:#6f7898;font:9px 'DM Mono',monospace;letter-spacing:1px}.footer strong{color:#9ba5c5;font-weight:400}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#080b1bcc;backdrop-filter:blur(4px);z-index:2;line-height:normal}.modal{text-align:center;width:min(330px,90%);padding:26px 24px;border:1px solid #343d61;border-radius:16px;background:linear-gradient(145deg,#171e38,#101529);box-shadow:0 15px 50px #0009}.modal .mini{font:10px 'DM Mono',monospace;color:var(--cyan);letter-spacing:2px}.modal h2{margin:8px 0 8px;font-size:27px;line-height:1.1}.modal p{margin:0 0 17px;color:#abb4cf;font-size:13px;line-height:1.5}.modal .btn{font-size:12px;padding:11px 19px}.hidden{display:none!important}.powerbar{height:3px;background:#202743;margin-top:13px;border-radius:9px;overflow:hidden}.powerbar span{display:block;width:0;height:100%;background:var(--cyan);box-shadow:0 0 9px var(--cyan);transition:width .12s}
+@media(max-width:780px){body{padding:14px}.top-note{display:none}.layout{grid-template-columns:minmax(0,1fr);gap:10px}.game-frame{padding:7px;border-radius:13px}.side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{padding:12px;border-radius:12px}.side>.card:not(.stats){grid-column:1/-1}.card.stats{grid-column:1/-1}.stat-value{font-size:20px}.section-title{margin-bottom:7px}.objective{font-size:11px}.controls-card{grid-column:1/-1}.dpad{display:grid}.actions{grid-column:1/-1}.footer{padding-top:8px}.title{font-size:17px}.brand-icon{width:37px;height:37px}}
+@media(max-width:420px){body{padding:9px}.layout{gap:7px}.side{gap:6px}.card{padding:10px}.howto{font-size:11px}.stat-label{font-size:9px}.footer{font-size:8px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="topbar"><div class="brand"><div class="brand-icon">✦</div><div><div class="eyebrow">AFTER-HOURS ARCADE</div><div class="title">PHANTOM <span>PANIC</span></div></div></div><div class="top-note">A MAZE RUN FOR THE UNDEAD</div></header>
+<div class="layout"><section class="game-frame"><div class="canvas-wrap"><canvas id="game" width="760" height="600" aria-label="Phantom Panic game board"></canvas><div class="overlay" id="overlay"><div class="modal"><div class="mini">THE MAZE IS HUNGRY</div><h2 id="modalTitle">Ready, ghost?</h2><p id="modalText">The smart-pacmans are on your tail. Slurp every ectoplasm and turn the hunters into the hunted.</p><button class="btn primary" id="startBtn">ENTER THE MAZE&nbsp; →</button></div></div></div><div class="footer"><span>WASD / ARROWS <strong>·</strong> MOVE</span><span>SPACE <strong>·</strong> PAUSE</span><span>BUILD 01</span></div></section>
+<aside class="side"><section class="card stats"><div><div class="stat-label">SCORE</div><div class="stat-value cyan" id="score">0000</div></div><div><div class="stat-label">ECTOPLASM</div><div class="stat-value" id="remaining">00</div></div><div><div class="stat-label">LIVES LEFT</div><div class="lives" id="lives"></div></div><div><div class="stat-label">HUNTERS</div><div class="stat-value pink" id="hunters">04</div></div></section>
+<section class="card"><div class="section-title">YOUR MISSION</div><div class="objective"><b>Clear the maze.</b> Collect every ectoplasm before the smart-pacmans catch you.</div><div class="power-note"><span class="orb"></span><span>Big orbs scare hunters for a while.</span></div><div class="powerbar"><span id="powerbar"></span></div></section>
+<section class="card controls-card"><div class="section-title">HOW TO PLAY</div><div class="howto">Move through the corridors and outsmart the chasers.</div><div class="keys"><span class="key">↑</span><span class="key">←</span><span class="key">↓</span><span class="key">→</span><span style="font-size:10px;color:#8c96b5;margin-left:4px">or WASD</span></div><div class="howto">Grab the <b style="color:#c9fff4">glowing orbs</b> to frighten them. Touch a scared hunter for bonus points!</div><div class="dpad"><button data-dir="up" aria-label="Move up">▲</button><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div></section>
+<div class="actions"><button class="btn primary" id="restartBtn">↻ &nbsp;NEW RUN</button><button class="btn" id="pauseBtn">Ⅱ</button></div></aside></div>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const TILE=40,COLS=19,ROWS=15;
+const raw=[
+'###################',
+'#........#........#',
+'#.##.###.#.###.##.#',
+'#O##..... .....##O#',
+'#.##.#.#####.#.##.#',
+'#....#...#...#....#',
+'####.###.#.###.####',
+'   #.#.......#.#   ',
+'####.#.## ##.#.####',
+'#......# # #......#',
+'#.##.#.# # #.#.##.#',
+'#O...#.......#...O#',
+'###.##.#####.##.###',
+'#.................#',
+'###################'];
+const map=raw.map(r=>r.padEnd(COLS,'#').slice(0,COLS).split(''));
+// Make the center and lower routes continuous, with intentional short wall partitions.
+const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+let player,ghosts,dots,powerLeft,score,lives,gameState='ready',last=0,moveAccum=0,ghostAccum=0,dir='left',queued='left',anim=0;
+const overlay=document.getElementById('overlay'),modalTitle=document.getElementById('modalTitle'),modalText=document.getElementById('modalText'),startBtn=document.getElementById('startBtn');
+function isOpen(x,y){return y>=0&&y<ROWS&&x>=0&&x<COLS&&map[y][x]!=='#'}
+function center(x,y){return{x:x*TILE+TILE/2,y:y*TILE+TILE/2}}
+function fresh(){dots=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(map[y][x]==='.'||map[y][x]==='O')dots.push({x,y,power:map[y][x]==='O'});player={x:1,y:13,px:1,py:13};ghosts=[{x:9,y:7,px:9,py:7,color:'#ff5f87',name:'PINK'}, {x:9,y:9,px:9,py:9,color:'#5de5ed',name:'ICE'}, {x:7,y:7,px:7,py:7,color:'#ffad5c',name:'EMBER'}, {x:11,y:7,px:11,py:7,color:'#bd82ff',name:'VIOLET'}];powerLeft=0;score=0;lives=3;dir='right';queued='right';updateUI();draw()}
+function updateUI(){document.getElementById('score').textContent=String(score).padStart(4,'0');document.getElementById('remaining').textContent=String(dots.length).padStart(2,'0');document.getElementById('hunters').textContent=String(ghosts.length).padStart(2,'0');document.getElementById('lives').innerHTML=Array.from({length:lives},()=>'<span class="life">♥</span>').join('');document.getElementById('powerbar').style.width=`${Math.max(0,powerLeft/8*100)}%`}
+function showOverlay(title,text,button='PLAY AGAIN'){modalTitle.textContent=title;modalText.textContent=text;startBtn.textContent=button+'  →';overlay.classList.remove('hidden')}
+function start(){if(gameState==='over'||gameState==='won'){fresh()}gameState='playing';overlay.classList.add('hidden');last=performance.now();requestAnimationFrame(loop)}
+function resetPositions(){player={x:1,y:13,px:1,py:13};ghosts.forEach((g,i)=>Object.assign(g,{x:[9,9,7,11][i],y:[7,9,7,7][i],px:[9,9,7,11][i],py:[7,9,7,7][i]}));dir='right';queued='right';powerLeft=0}
+function loseLife(){lives--;updateUI();if(lives<=0){gameState='over';showOverlay('Caught in the act','The smart-pacmans got you. Your score: '+score+'. Ready to haunt another maze?','TRY AGAIN')}else{resetPositions();gameState='playing'}}
+function tileMove(actor,direction){const [dx,dy]=dirs[direction];const nx=actor.x+dx,ny=actor.y+dy;if(actor.y===7&&dy===0&&(nx<0||nx>=COLS)){actor.x=nx<0?COLS-1:0;return true}if(isOpen(nx,ny)){actor.x=nx;actor.y=ny;return true}return false}
+function playerStep(){if(tileMove(player,queued))dir=queued;else tileMove(player,dir);const i=dots.findIndex(d=>d.x===player.x&&d.y===player.y);if(i>=0){const d=dots.splice(i,1)[0];score+=d.power?50:10;if(d.power)powerLeft=8;updateUI();if(!dots.length){gameState='won';showOverlay('Maze cleared!','You haunted every last drop. Final score: '+score+'. The maze awaits your next run.','PLAY AGAIN')}}}
+function getMoves(g){return Object.keys(dirs).filter(d=>{const [dx,dy]=dirs[d],nx=g.x+dx;return(g.y===7&&dy===0&&(nx<0||nx>=COLS))||isOpen(nx,g.y+dy)})}
+function pathDistance(sx,sy,tx,ty){const q=[[sx,sy,0]],seen=new Set([sx+','+sy]);while(q.length){const [x,y,n]=q.shift();if(x===tx&&y===ty)return n;for(const [dx,dy] of Object.values(dirs)){let nx=x+dx,ny=y+dy;if(y===7&&dy===0&&(nx<0||nx>=COLS))nx=nx<0?COLS-1:0;const k=nx+','+ny;if(isOpen(nx,ny)&&!seen.has(k)){seen.add(k);q.push([nx,ny,n+1])}}}return 999}
+function ghostStep(g,index){const moves=getMoves(g);if(!moves.length)return;let best=null,bestVal=powerLeft>0?-Infinity:Infinity;for(const d of moves){const [dx,dy]=dirs[d],nx=g.x+dx,ny=g.y+dy;let val=pathDistance(nx,ny,player.x,player.y);if(powerLeft>0)val=-val; // tiny personality differences make the hunters feel less synchronized
+val+=Math.sin((nx*7+ny*13+index*17+Math.floor(anim))*1.73)*.22;
+if(val<bestVal&&powerLeft<=0||val>bestVal&&powerLeft>0){best=d;bestVal=val}}
+if(best)tileMove(g,best)}
+function collisions(){for(let i=ghosts.length-1;i>=0;i--){const g=ghosts[i],dist=Math.hypot(g.px-player.px,g.py-player.py);if(dist<.55){if(powerLeft>0){score+=200;ghosts.splice(i,1);updateUI()}else{loseLife();return}}}}
+function tick(dt){anim+=dt;moveAccum+=dt;ghostAccum+=dt;powerLeft=Math.max(0,powerLeft-dt);const speed=.115;if(moveAccum>=speed){moveAccum=0;playerStep()}if(ghostAccum>=.205){ghostAccum=0;ghosts.forEach(ghostStep)}collisions();updateUI()}
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#080b19';ctx.fillRect(0,0,760,600);
+// subtle floor grid
+ctx.strokeStyle='#111831';ctx.lineWidth=1;for(let x=0;x<=760;x+=TILE){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,600);ctx.stroke()}for(let y=0;y<=600;y+=TILE){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(760,y);ctx.stroke()}
+// walls with soft neon edges
+for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(map[y][x]==='#'){const px=x*TILE,py=y*TILE;ctx.fillStyle='#121a37';ctx.fillRect(px+2,py+2,TILE-4,TILE-4);ctx.strokeStyle='#344979';ctx.lineWidth=1.5;ctx.strokeRect(px+3,py+3,TILE-6,TILE-6);ctx.fillStyle='#1b2c51';ctx.fillRect(px+7,py+7,TILE-14,TILE-14)}
+// dots
+for(const d of dots){const{x,y}=center(d.x,d.y);if(d.power){const pulse=.75+Math.sin(anim*6+d.x)*.18;ctx.shadowBlur=15;ctx.shadowColor='#a4fff2';ctx.fillStyle='#d5fff9';ctx.beginPath();ctx.arc(x,y,5.4*pulse,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}else{ctx.fillStyle='#c8d6ff';ctx.globalAlpha=.76;ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}}
+// portals
+for(const [x,y] of [[0,7],[18,7]]){ctx.strokeStyle='#485682';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x*TILE+20,y*TILE+20,7,14,0,0,Math.PI*2);ctx.stroke()}
+const px=player.px*TILE+20,py=player.py*TILE+20;drawGhost(px,py,'#8ef4df',anim*10,false);
+for(const g of ghosts)drawPac(g.px*TILE+20,g.py*TILE+20,g.color,anim*6,powerLeft>0);
+if(powerLeft>0){ctx.fillStyle='#c9fff4';ctx.font='11px "DM Mono",monospace';ctx.textAlign='center';ctx.fillText('HUNTERS SCARED!',380,19)}
+}
+function drawGhost(x,y,color,t){ctx.save();ctx.translate(x,y);ctx.shadowBlur=16;ctx.shadowColor=color;ctx.fillStyle=color;ctx.beginPath();ctx.arc(0,-2,13,Math.PI,0);ctx.lineTo(13,12);ctx.lineTo(7,8);ctx.lineTo(2,13);ctx.lineTo(-3,8);ctx.lineTo(-8,13);ctx.lineTo(-13,9);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#15233a';ctx.beginPath();ctx.ellipse(-4,-2,3,4,0,0,Math.PI*2);ctx.ellipse(4,-2,3,4,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#efffff';ctx.beginPath();ctx.arc(-3.5,-3,1.3,0,Math.PI*2);ctx.arc(4.5,-3,1.3,0,Math.PI*2);ctx.fill();ctx.restore()}
+function drawPac(x,y,color,t,scared){ctx.save();ctx.translate(x,y);if(scared){ctx.shadowBlur=14;ctx.shadowColor='#6cf4e4';ctx.fillStyle='#4ac7ed';ctx.beginPath();ctx.arc(0,0,13,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-4,-2,2,0,Math.PI*2);ctx.arc(4,-2,2,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#102842';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-5,5);ctx.lineTo(-2,3);ctx.lineTo(1,5);ctx.lineTo(4,3);ctx.lineTo(6,5);ctx.stroke()}else{const mouth=.2+Math.abs(Math.sin(t))*0.25;ctx.shadowBlur=13;ctx.shadowColor=color;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,13,mouth,Math.PI*2-mouth);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#171526';ctx.beginPath();ctx.arc(1,-5,2,0,Math.PI*2);ctx.fill()}ctx.restore()}
+function loop(now){if(gameState!=='playing')return;const dt=Math.min((now-last)/1000,.05);last=now;tick(dt);draw();requestAnimationFrame(loop)}
+function setDirection(d){queued=d;if(gameState==='ready')start()}
+document.addEventListener('keydown',e=>{const key=e.key.toLowerCase(),dirsMap={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};if(dirsMap[key]){e.preventDefault();setDirection(dirsMap[key])}else if(key===' '){e.preventDefault();if(gameState==='playing'){gameState='paused';showOverlay('Take a breath','Your hunters are holding their place. Jump back in when you’re ready.','RESUME')}else if(gameState==='paused')start()}});
+document.querySelectorAll('.dpad button').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();setDirection(b.dataset.dir)})});startBtn.addEventListener('click',()=>{if(gameState==='paused')gameState='ready';start()});document.getElementById('restartBtn').addEventListener('click',()=>{gameState='ready';fresh();start()});document.getElementById('pauseBtn').addEventListener('click',()=>{if(gameState==='playing'){gameState='paused';showOverlay('Take a breath','Your hunters are holding their place. Jump back in when you’re ready.','RESUME')}else if(gameState==='paused')start()});
+fresh();
+})();
+</script>
+</body>
+</html>
